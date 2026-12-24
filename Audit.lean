@@ -97,3 +97,40 @@ import SN2
 #print axioms SN2.Weighted.purity_linear
 #check SN2.Weighted.cor10_sharp
 #print axioms SN2.Weighted.cor10_sharp
+
+-- The general all-orders theorem and all remaining native applications.
+#check SN2.theorem6
+#check SN2.theorem6_gamma
+#check SN2.Weighted.witnessCone_verified
+#check SN2.Weighted.cor7_verified
+#check SN2.Weighted.cor8_verified
+#check SN2.Weighted.cor9_verified
+#check SN2.Weighted.cor10_verified
+#check SN2.Weighted.cor11_verified
+#check SN2.Weighted.theorem12_verified
+#check SN2.Weighted.theorem12_homogeneous_verified
+#check SN2.Weighted.exact_purity_radius
+#check SN2.Weighted.triangular_negative
+#check SN2.Weighted.negative_square_verified
+#check SN2.main_finite_order
+#print axioms SN2.theorem6
+#print axioms SN2.Weighted.witnessCone_verified
+#print axioms SN2.Weighted.cor7_verified
+#print axioms SN2.Weighted.cor8_verified
+#print axioms SN2.Weighted.cor9_verified
+#print axioms SN2.Weighted.cor10_verified
+#print axioms SN2.Weighted.cor11_verified
+#print axioms SN2.Weighted.theorem12_verified
+#print axioms SN2.Weighted.exact_purity_radius
+#print axioms SN2.Weighted.triangular_negative
+#print axioms SN2.Weighted.negative_square_verified
+#print axioms SN2.main_finite_order
+#print axioms SN2.main
+#check SN2.GammaCompression.lemma4
+#print axioms SN2.GammaCompression.lemma4
+#check SN2.Weighted.exact_cor10_count
+#print axioms SN2.Weighted.exact_cor10_count
+#check SN2.Weighted.schmidt_iff_convexHull
+#check SN2.Weighted.schmidtTwo_iff_convexHull
+#print axioms SN2.Weighted.schmidt_iff_convexHull
+#print axioms SN2.Weighted.schmidtTwo_iff_convexHull

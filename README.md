@@ -18,9 +18,11 @@ the open conjecture that APPT implies absolute separability.
 The proof follows the **analytic** December 24 manuscript: all three
 formerly outstanding proof inputs are discharged, including the order-five
 witness cone, the physical APPT slot construction and the qubit–qudit
-separability argument needed at small dimension. The finite local-orbit
-argument uses exact, positive, finite Gaussian moment formulas in place
-of Haar integration; the final clipping estimates are analytic.
+separability argument needed at small dimension. The all-orders witness theorem uses the genuine local-unitary exterior
+representation, a finite-dimensional invariant orbital mean and an
+elementary highest-weight/Ferrers-board argument. A second, independent
+order-five proof uses exact positive finite Gaussian moment formulas.
+The final clipping estimates are analytic in both routes.
 
 ## Reproduce
 
@@ -39,9 +41,9 @@ lake env lean Audit.lean
 declarations, additional axioms, or `native_decide` in the proof.
 
 See [STATUS.md](STATUS.md) for the theorem-by-theorem map and the scope
-of the supplementary results. In particular, the order-five
-specialization of Theorem 6 needed by Theorem 3 is complete; the
-general arbitrary-order representation-theoretic assertion in Theorem 6
-is not claimed fully formalized here.
+of the supplementary results. The full arbitrary-order Theorem 6, Corollaries 7–11, both directions
+of Theorem 12, Theorem 13, and Example 14 are now also formalized.
+The background Gårding convexity and deletion lemmas are also checked,
+without adding any assumptions.
 
 The MATLAB implementation is separate.
