@@ -1,114 +1,81 @@
-# Absolutely PPT states have Schmidt number at most two
+# Formal verification and coverage
 
-This is a **partial formalization** of Theorem 3 in the December 24, 2026
-manuscript by Nathan Regular, Andrew Dutka and Nathaniel Johnston. It follows
-the analytic argument in Section 4 and Appendix A. It does not reproduce the
-earlier proof described in Appendix B. There is no declaration `SN2.main`
-in this project.
+This project is a regeneration of the analytic proof in the December 24,
+2026 manuscript *Absolutely PPT states have Schmidt number at most two*.
+It is not a copy of the earlier rational-subdivision proof mentioned in
+the manuscript's Appendix B.
 
-## Reproduce
+## Theorem 3
 
-Use Lean 4.34.1 with the Mathlib commit pinned in `lakefile.toml`.
-From this directory run
+**Complete:** `SN2.main : SN2.MainTheorem` has no mathematical premises
+beyond those in the printed main statement. Its only axiom dependencies
+are `propext`, `Classical.choice`, and `Quot.sound`.
 
-```sh
-lake exe cache get
-lake build
-lake env lean Audit.lean
-```
+The proof modules are organized as follows.
 
-The audit prints theorem types as well as axiom dependencies. A short axiom
-list alone cannot distinguish an unconditional proof from a theorem that
-takes unproved propositions as arguments.
+| Manuscript component | Lean declarations and files |
+| --- | --- |
+| Actual APPT and finite Schmidt-two definitions | [Statement](SN2/Statement.lean) |
+| Schmidt-two rank, compactness and witness duality | [Rank](SN2/Rank.lean), [Duality](SN2/Duality.lean), [Foundation](SN2/Foundation.lean) |
+| Theorem 6, all orders needed for k=2 | [LowOrders](SN2/LowOrders.lean), [OrderFive](SN2/OrderFive.lean), `gamma_three_to_five`, `orderFive_verified` |
+| Finite positive witness determinant averaging | [PrincipalMinors](SN2/PrincipalMinors.lean), [WickQuadrature](SN2/WickQuadrature.lean), [WickIndex](SN2/WickIndex.lean), [WickDeterminant](SN2/WickDeterminant.lean), [WickOrbit](SN2/WickOrbit.lean), [YoungCentral](SN2/YoungCentral.lean), [YoungConvolution](SN2/YoungConvolution.lean), [YoungSamples](SN2/YoungSamples.lean), [FiniteBoardFormula](SN2/FiniteBoardFormula.lean), `boardFormula_verified` |
+| Lemma 5 and Corollaries 7–9 | [Deletion](SN2/Deletion.lean), [Corollaries](SN2/Corollaries.lean), [Symmetric](SN2/Symmetric.lean) |
+| Lemma 15 cap and trace estimate | [Cap](SN2/Cap.lean), [Trace](SN2/Trace.lean), [Sign](SN2/Sign.lean), [Pairing](SN2/Pairing.lean) |
+| Lemma 16 actual PT spectrum, equal-coefficient prices and normalizing pivot | [Orientation](SN2/Orientation.lean), [PTTests](SN2/PTTests.lean), [SlotCounts](SN2/SlotCounts.lean) |
+| Lemma 16 nested slots and all clique/square price assignments | [ChainSlots](SN2/ChainSlots.lean), [CliqueAssignment](SN2/CliqueAssignment.lean), [ProbeAssignment](SN2/ProbeAssignment.lean), [CliqueTests](SN2/CliqueTests.lean), [SlotCompletion](SN2/SlotCompletion.lean), `apptTestsInput` |
+| Lemma 16 and Section 4 final analytic inequalities | [Probe](SN2/Probe.lean), [Intervals](SN2/Intervals.lean), [Scalar](SN2/Scalar.lean), [Spectral](SN2/Spectral.lean) |
+| Small local dimensions; actual arbitrary-width qubit theorem | [Qutrit](SN2/Qutrit.lean), [QubitComplete](SN2/QubitComplete.lean), [QubitAbsolute](SN2/QubitAbsolute.lean), `QA.qubitSeparation_proved`, `QA.qutritInput_proved` |
+| Opposite-order trace and matrix-level assembly | [Opposite](SN2/Opposite.lean), [Reduction](SN2/Reduction.lean), [SN2.lean](SN2.lean), `SN2.main` |
 
-## What is proved
+All three arguments of the earlier conditional reduction are therefore
+proved. The conditional declarations are retained as reusable lemmas,
+not as assumptions to the exported main theorem.
 
-[Statement](SN2/Statement.lean) defines the target `SN2.MainTheorem`.
-The partial transpose exchanges the two Bob indices. The definition of
-absolute PPT includes positivity of the original matrix. There is no trace
-normalization in the target. The conclusion is a finite sum of projectors,
-with each vector a sum of two product vectors, after every global unitary.
+## Supplementary statements
 
-* `main_small` proves this statement whenever either dimension is at most
-  two. [Swap](SN2/Swap.lean) handles exchange of the factors.
-* [Rank](SN2/Rank.lean) characterizes the two-product condition by the
-  vanishing of the three-row minors. [Duality](SN2/Duality.lean) uses
-  compactness and strict separation to reduce the conclusion to trace-one
-  two-block-positive witnesses.
-* [LowOrders](SN2/LowOrders.lean) proves Theorem 6 through order two.
-  [Boards](SN2/Boards.lean) proves nonnegativity of the determinant of
-  every local image of a down-set of at most five cells.
-* [Deletion](SN2/Deletion.lean) proves Newton's inequality and the deletion
-  lemma for elementary symmetric functions on arbitrary real lists.
-  [Symmetric](SN2/Symmetric.lean) proves the normalized order-five
-  specialization of Corollary 8 needed by Lemma 15.
-* [Trace](SN2/Trace.lean) and [Sign](SN2/Sign.lean) prove the trace-norm
-  estimate used in Lemma 15 directly for a rank-one complement. The row
-  test uses the map I − t P U and needs no inverse of that complement.
-* [Opposite](SN2/Opposite.lean) proves the opposite-order trace bound.
-  [Orientation](SN2/Orientation.lean) proves the APPT test against an
-  arbitrary orthonormal basis.
-* [Spectral](SN2/Spectral.lean) proves nonnegative pairing from explicit
-  witness and state data. Its proof combines the cap in [Cap](SN2/Cap.lean),
-  the nested intervals in [Intervals](SN2/Intervals.lean), inequalities
-  (15) and (16) in [Scalar](SN2/Scalar.lean) and [Probe](SN2/Probe.lean),
-  and the trace estimate in [Pairing](SN2/Pairing.lean).
+* Theorem 6: orders 1 and 2 for block-positive matrices, and orders 3–5
+  for two-block-positive matrices, are proved. The arbitrary-k
+  staircase support/rank argument is checked in
+  [YoungStaircase](SN2/YoungStaircase.lean); the all-orders
+  skew-Howe identity for arbitrary k is not asserted proved.
+* Corollaries 7–9: the scalar Gårding-cone implications are fully
+  checked at their actual orders; applying any arbitrary-order result
+  to witnesses beyond the proved cone orders still requires Theorem 6.
+  [SpectralConsequences](SN2/SpectralConsequences.lean) implements the
+  clipped weighted comparison of Corollary 10.
+* Corollary 11: [GeneralSpectralCone](SN2/GeneralSpectralCone.lean)
+  proves the absolute Schmidt-number criterion for arbitrary k under
+  the explicitly stated witness-spectrum premise, with actual
+  arbitrary-k finite Schmidt-ensemble duality in
+  [GeneralDuality](SN2/GeneralDuality.lean).
+* Theorem 12: [GammaBallComplete](SN2/GammaBallComplete.lean) proves
+  the general dual Gårding purity ball (JLRS Lemma 36), and
+  [SharpPerturbation](SN2/SharpPerturbation.lean) proves the sharpness
+  direction for every 1 ≤ k < min(m,n), with exact normalized
+  positive operators and finite Schmidt decompositions.
+* Theorem 13 and Equation (12): [WeightedTrace](SN2/WeightedTrace.lean)
+  and [WeightedHomogeneous](SN2/WeightedHomogeneous.lean) prove the
+  general weighted trace-norm result and its homogeneous consequence
+  in actual matrices, including singular weights.
 
-## Additional checked components of the December 24 revision
+## Proof method and provenance
 
-* [Corollaries](SN2/Corollaries.lean) proves the deletion iteration and
-  Frobenius/trace inequality of Corollary 7, the recurrence and **general
-  homogeneous** inequality of Corollary 8 (all orders q ≥ 4, not only q = 4),
-  and the clipped positive-spectrum inequality of Corollary 9 assuming its
-  stated Gårding-cone premise. These results retain that mathematical premise,
-  rather than claiming Theorem 6 for all k.
-* [PTTests](SN2/PTTests.lean) explicitly constructs the orthonormal exchange
-  basis for the partial transpose of a Schmidt-diagonal pure projector, proves
-  the actual eigenvector equations and all padded prices, and derives the
-  spectral inequality for **every** bijective assignment of those prices to
-  the original spectral slots. This proves the physical basis-assignment
-  ingredient of Appendix A, not the remaining finite-list construction of
-  the entire StateData.
-* [SlotCounts](SN2/SlotCounts.lean) proves the exact cardinalities, the
-  disjoint assignment of the equal-Schmidt test to top and bottom indices,
-  the strict positivity of the normalization pivot, and the uniform
-  central-band bound in Appendix A.2.
+The order-five proof replaces the representation-theoretic Haar
+average in the manuscript by an exact finite positive local moment
+law and verified Young permutation identities. The proof of
+Lemma 16 uses the paper's analytic clipping and clique-price argument.
+No rational subdivisions are used in the final scalar estimates.
 
-## Open obligations
+The project reuses earlier formal lemmas from the APPT research
+framework (the original partial project was based on revision
+`4b4921b3a7b83a24706a98ec54fe6638e8c58f0f`). The regenerated modules
+are self-contained apart from the pinned Lean/Mathlib version. The
+original research project is unchanged.
 
-[Reduction](SN2/Reduction.lean) proves `theorem3_of_inputs` with three explicit
-arguments. [Bridges](SN2/Bridges.lean) gives a second route to the same
-conclusion. Either route needs proofs of all three inputs.
+## Local audit
 
-1. `QutritInput` is the cited three-by-n result used at the start of
-   Section 4. [Compression](SN2/Compression.lean) proves that the first
-   two rows inherit APPT. [Qutrit](SN2/Qutrit.lean) lifts the dual inequality
-   for the compression by a Schur complement and removes the strict positivity
-   condition by perturbation. This replaces the dimension-three input by
-   `QubitSeparation`, the two-by-n APPT separability theorem in dual form.
-   That theorem remains open in this package.
-2. `OrderFiveInput` is nonnegativity of elementary symmetric functions of
-   orders 3, 4 and 5 for the witness spectra. One sufficient target is
-   `BoardFormula`, a finite positive averaging formula uniform in the
-   Hermitian matrix. The determinant signs alone do not establish it.
-3. `APPTTestsInput` requires constructing `StateData` from each nonzero
-   APPT matrix. The sufficient target `SlotConstruction` starts from
-   descending nonnegative lists satisfying the orthonormal-basis tests.
-   The explicit pure PT basis test and arbitrary permutation are now proved in
-   PTTests.lean. The equal-coefficient counting and normalization are also proved in
-   SlotCounts.lean. The remaining steps are the nested-interval coverage
-   with multiplicity and the product assignments to the small clique.
-
-For a completed project, require a declaration of type
-`SN2.main : SN2.MainTheorem` with no additional arguments, then check its
-dependencies with `#print axioms SN2.main`. The current build verifies the
-reductions and their proved ingredients only.
-
-## Source history
-
-The project is self-contained apart from Lean and Mathlib. Several modules
-adapt proofs in `absolute-ppt-research` at commit
-`4b4921b3a7b83a24706a98ec54fe6638e8c58f0f`. Foundation and Duality use
-A3SpikeBandBase. Polar and Product use the A1-UA-Scalar replay. Opposite
-uses the APPT-A2-pair-cap and APPT-verified-kernels replays. The original
-reviewed files remain unchanged.
+Run the commands in [README.md](README.md). The exported theorem's
+actual definition is in [Statement](SN2/Statement.lean), and the
+audit prints both the theorem type and its axiom list. The verified
+claim is APPT ⇒ absolute Schmidt number ≤ 2, not the stronger open
+APPT ⇒ absolute separability conjecture.

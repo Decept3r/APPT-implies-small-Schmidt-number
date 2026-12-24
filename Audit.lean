@@ -34,3 +34,43 @@ import SN2
 #check SN2.flat_normalization
 #print axioms SN2.balanced_sorted
 #print axioms SN2.flat_normalization
+
+-- These are complete proof inputs, not assumed propositions.
+#check SN2.slotConstruction
+#check SN2.apptTestsInput
+#check SN2.orderFive_verified
+#check SN2.gamma_three_to_five
+#check SN2.Weighted.theorem13
+#check SN2.Weighted.eq12
+#check SN2.Weighted.duality
+#check SN2.Weighted.cor11
+#check SN2.theorem3_of_qubit
+#print axioms SN2.slotConstruction
+#print axioms SN2.apptTestsInput
+#print axioms SN2.elem_eq_sum_minors
+#print axioms SN2.permutation_word_sum
+#print axioms SN2.gamma_three_to_five
+#print axioms SN2.orderFive_verified
+#print axioms SN2.Weighted.theorem13
+#print axioms SN2.Weighted.eq12
+#print axioms SN2.Weighted.duality
+#print axioms SN2.Weighted.cor11
+#print axioms SN2.theorem3_of_qubit
+
+-- Unconditional paper theorem.
+#check SN2.QA.qubitSeparation_proved
+#check SN2.QA.qutritInput_proved
+#check SN2.main
+#print SN2.main
+#print axioms SN2.QA.qubitSeparation_proved
+#print axioms SN2.main
+
+-- Additional manuscript results and literal finite board formula.
+#check SN2.boardFormula_verified
+#check SN2.gamma_ball
+#check SN2.Weighted.theorem12_sharp
+#check SN2.QA.qubit_iff_absolute_products
+#print axioms SN2.boardFormula_verified
+#print axioms SN2.gamma_ball
+#print axioms SN2.Weighted.theorem12_sharp
+#print axioms SN2.QA.qubit_iff_absolute_products
