@@ -74,3 +74,26 @@ import SN2
 #print axioms SN2.gamma_ball
 #print axioms SN2.Weighted.theorem12_sharp
 #print axioms SN2.QA.qubit_iff_absolute_products
+#check SN2.Weighted.theorem12
+#check SN2.Weighted.theorem12_homogeneous
+#check SN2.Weighted.purity_one
+#check SN2.Weighted.purity_two
+#print axioms SN2.Weighted.theorem12
+#print axioms SN2.Weighted.purity_one
+#print axioms SN2.Weighted.purity_two
+#check SN2.Ex14.original_example
+#check SN2.Ex14.neither_two
+#check SN2.Weighted.one_negative_eigen
+#print axioms SN2.Ex14.original_example
+#print axioms SN2.Ex14.neither_two
+#print axioms SN2.Weighted.one_negative_eigen
+#check SN2.Weighted.cor10
+#check SN2.Weighted.cor10_two
+#check SN2.Weighted.cor10_three
+#print axioms SN2.Weighted.cor10
+#print axioms SN2.Weighted.cor10_three
+#print axioms SN2.Weighted.gamma_linear
+#check SN2.Weighted.purity_linear
+#print axioms SN2.Weighted.purity_linear
+#check SN2.Weighted.cor10_sharp
+#print axioms SN2.Weighted.cor10_sharp

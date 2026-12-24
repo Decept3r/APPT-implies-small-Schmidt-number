@@ -9,7 +9,9 @@ The following commands completed successfully:
 * `lake env lean Audit.lean` — declaration types and dependencies checked.
 * An independent end-to-end Lean check of the exact main statement
   (finite sum of projectors onto a sum of two product vectors after
-  every actual global unitary) also passed.
+  every actual global unitary) also passed. A separate `leanchecker` replay
+  completed successfully for all 68 selected core and qubit-primal module
+  objects, including the top-level SN2 module.
 
 The decisive audit output is:
 

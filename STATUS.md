@@ -34,7 +34,7 @@ not as assumptions to the exported main theorem.
 ## Supplementary statements
 
 * Theorem 6: orders 1 and 2 for block-positive matrices, and orders 3–5
-  for two-block-positive matrices, are proved. The arbitrary-k
+  for two-block-positive matrices, are proved. For general k, [PrincipalRankBounds](SN2/PrincipalRankBounds.lean) also proves every order j≤k; [SchurPropagation](SN2/SchurPropagation.lean) strengthens this to every j≤k+3 for k≥2. The arbitrary-k
   staircase support/rank argument is checked in
   [YoungStaircase](SN2/YoungStaircase.lean); the all-orders
   skew-Howe identity for arbitrary k is not asserted proved.
@@ -42,7 +42,7 @@ not as assumptions to the exported main theorem.
   checked at their actual orders; applying any arbitrary-order result
   to witnesses beyond the proved cone orders still requires Theorem 6.
   [SpectralConsequences](SN2/SpectralConsequences.lean) implements the
-  clipped weighted comparison of Corollary 10.
+  clipped weighted comparison of Corollary 10. [Cor10Pencil](SN2/Cor10Pencil.lean) proves the one-negative spectral assertion, and [Cor10Application](SN2/Cor10Application.lean) proves the sufficient threshold conditional only on Theorem 6, with unconditional n=2 and n=3 instances. [Cor10Sharp](SN2/Cor10Sharp.lean) proves the sharpness assertion unconditionally for all n≥2, without the external counterexample citation.
 * Corollary 11: [GeneralSpectralCone](SN2/GeneralSpectralCone.lean)
   proves the absolute Schmidt-number criterion for arbitrary k under
   the explicitly stated witness-spectrum premise, with actual
@@ -52,11 +52,11 @@ not as assumptions to the exported main theorem.
   the general dual Gårding purity ball (JLRS Lemma 36), and
   [SharpPerturbation](SN2/SharpPerturbation.lean) proves the sharpness
   direction for every 1 ≤ k < min(m,n), with exact normalized
-  positive operators and finite Schmidt decompositions.
+  positive operators and finite Schmidt decompositions. [PurityBound](SN2/PurityBound.lean) proves the sufficient bound in normalized and homogeneous form conditional only on the general witness-cone assertion; the k=1 and k=2 versions are unconditional. [SchurPurity](SN2/SchurPurity.lean) proves an additional weaker, unconditional arbitrary-k purity radius for k≥2.
 * Theorem 13 and Equation (12): [WeightedTrace](SN2/WeightedTrace.lean)
   and [WeightedHomogeneous](SN2/WeightedHomogeneous.lean) prove the
   general weighted trace-norm result and its homogeneous consequence
-  in actual matrices, including singular weights.
+  in actual matrices, including singular weights. [Example14](SN2/Example14.lean) checks both explicit independent qutrit examples, including their real trace-norm tests and actual block positivity.
 
 ## Proof method and provenance
 

@@ -16,6 +16,14 @@ import SN2.GammaBallComplete
 import SN2.SharpPerturbation
 import SN2.QubitAbsolute
 import SN2.FiniteBoardFormula
+import SN2.PurityBound
+import SN2.PrincipalRankBounds
+import SN2.Example14
+import SN2.Cor10Pencil
+import SN2.Cor10Application
+import SN2.Cor10Sharp
+import SN2.SchurPropagation
+import SN2.SchurPurity
 
 /-! Formalization of the December 24 manuscript. See STATUS.md for
 the verified coverage and historical intermediate reductions. -/
