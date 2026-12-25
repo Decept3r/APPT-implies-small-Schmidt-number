@@ -1,33 +1,51 @@
 # Absolutely PPT states have Schmidt number at most two
 
-Lean 4 companion to the December 24, 2026 manuscript by Nathan Regular,
-Andrew Dutka, and Nathaniel Johnston.
+Lean 4 proofs and MATLAB code accompanying the paper by Nathan Regular,
+Andrew Dutka, and Nathaniel Johnston. The numbering below follows the
+December 24, 2026 manuscript.
 
-## Main theorem (fully verified)
+**Theorem 3.** Every absolutely PPT state has absolute Schmidt number at most two.
 
-[**`SN2.main : SN2.MainTheorem`**](SN2.lean) is an unconditional Lean proof
-of Theorem 3 in the paper. Every absolutely PPT operator on a finite
-complex bipartite space has Schmidt number at most two after every global
-unitary conjugation.
+[Read the theorem in Lean](SN2/Statement.lean) · [Find a result from the paper](STATUS.md) · [Verify the proofs](#verifying-the-lean-proofs) · [Use the MATLAB code](#matlab-implementation)
 
-The theorem is stated in [`SN2/Statement.lean`](SN2/Statement.lean). The
-conclusion is a finite sum of projectors onto vectors that are sums of
-two product vectors. No trace normalization is required. This is not
-the open conjecture that APPT implies absolute separability.
+## What Lean proves
 
-The proof follows the **analytic** December 24 manuscript: all three
-formerly outstanding proof inputs are discharged, including the order-five
-witness cone, the physical APPT slot construction and the qubit–qudit
-separability argument needed at small dimension. The all-orders witness theorem uses the genuine local-unitary exterior
-representation, a finite-dimensional invariant orbital mean and an
-elementary highest-weight/Ferrers-board argument. A second, independent
-order-five proof uses exact positive finite Gaussian moment formulas.
-The final clipping estimates are analytic in both routes.
+A positive semidefinite matrix $\rho$ on $\mathbb{C}^m \otimes \mathbb{C}^n$
+is absolutely PPT if $V\rho V^\ast$ has positive partial transpose for every
+unitary matrix $V$. For every such $\rho$ and every unitary matrix $U$,
+[`SN2.main`](SN2.lean) proves that there is a finite decomposition
 
-## Reproduce
+$$
+U\rho U^\ast = \sum_{i=1}^r x_i x_i^\ast, \qquad x_i = a_i \otimes b_i + c_i \otimes d_i.
+$$
 
-Use Lean 4.34.1 and Mathlib at the exact commit pinned in
-`lakefile.toml`.
+The vectors $x_i$ need not have norm one. When $\operatorname{Tr}(\rho)=1$,
+normalizing the nonzero vectors gives a convex combination of pure states
+of Schmidt rank at most two, with weights $\lVert x_i\rVert^2$. Lean also proves
+[this equivalence](SN2/NormalizedEnsemble.lean).
+
+## Where to find the proofs
+
+| Result | Lean source |
+| --- | --- |
+| Theorem 3. Absolute PPT implies absolute Schmidt number at most two | [Statement](SN2/Statement.lean) and [proof](SN2.lean) |
+| Theorem 6. Eigenvalues of $k$-block-positive matrices | [Gårding cone bound](SN2/GeneralSix.lean) and [optimality](SN2/SharpEquivalences.lean) |
+| Corollary 11. A sufficient condition for absolute Schmidt number | [Dual cone criterion](SN2/GeneralSixConsequences.lean) |
+| Theorem 12. Optimal purity bound | [Sufficiency](SN2/GeneralSixConsequences.lean) and [optimality](SN2/SharpPerturbation.lean) |
+| Theorem 13. Trace norm bound | [Trace norm inequality](SN2/WeightedTrace.lean) |
+
+The proof of Theorem 3 in `SN2.main` uses Theorem 6 with $k=2$.
+A second proof, `SN2.main_finite_order`, obtains the required inequalities
+through degree five by [a finite averaging argument](SN2/OrderFive.lean).
+Both proofs use the same final estimates. See [STATUS.md](STATUS.md) for
+a detailed guide to the proofs and the other results in the paper.
+
+## Verifying the Lean proofs
+
+With [Lean and Lake](https://lean-lang.org/install/) installed, run the
+following commands from the directory containing `lakefile.toml`.
+The project specifies [Lean 4.34.1](lean-toolchain) and a
+[fixed Mathlib revision](lakefile.toml).
 
 ```sh
 lake exe cache get
@@ -35,15 +53,59 @@ lake build
 lake env lean Audit.lean
 ```
 
-`Audit.lean` checks the theorem statement and prints axiom dependencies.
-`SN2.main` depends only on Lean's standard `propext`,
-`Classical.choice`, and `Quot.sound` axioms. There are no `sorry`
-declarations, additional axioms, or `native_decide` in the proof.
+[Audit.lean](Audit.lean) checks the declarations and reports their axiom
+dependencies. Look for these two lines in the output (they appear
+among the checks of other results).
 
-See [STATUS.md](STATUS.md) for the theorem-by-theorem map and the scope
-of the supplementary results. The full arbitrary-order Theorem 6, Corollaries 7–11, both directions
-of Theorem 12, Theorem 13, and Example 14 are now also formalized.
-The background Gårding convexity and deletion lemmas are also checked,
-without adding any assumptions.
+```text
+'SN2.main_finite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SN2.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
 
-The MATLAB implementation is separate.
+The audit prints these lists for manual inspection. To replay the compiled
+proofs after building the project, run
+
+```sh
+lake env leanchecker --verbose SN2
+```
+
+## MATLAB implementation
+
+Open the [matlab](matlab) directory in MATLAB or add it to your path.
+The general case requires [CVX](https://cvxr.com/cvx/) with a semidefinite
+programming solver. The Lean proofs are independent of the MATLAB code.
+
+By [Corollary 11](SN2/GeneralSixConsequences.lean), a state $\rho$ on
+$\mathbb{C}^m \otimes \mathbb{C}^n$ has absolute Schmidt number at most
+$k$ if its eigenvalue vector belongs to the dual Gårding cone
+$(\Gamma_s^{mn})^\circ$, where $s=\binom{k+2}{2}-1$.
+For a density matrix `rho` and a positive integer `k`, run
+
+```matlab
+s = nchoosek(k+2,2) - 1;
+in = garding_dual(eig(rho),s);
+```
+
+For a vector of length $d$, the function uses closed-form expressions
+when $s=1$, $s=2$, or $s \geq d$.
+
+For example, the following state on $\mathbb{C}^3 \otimes \mathbb{C}^3$
+passes the test for $k=2$.
+
+```matlab
+rho = diag([9 ones(1,8)])/17;
+[in,margin] = garding_dual(eig(rho),5)  % in = 1, margin approximately 1/153
+```
+
+| `in` | Meaning |
+| --- | --- |
+| `1` | The vector passes the membership test to numerical tolerance. |
+| `0` | The vector fails the test. The state may still have absolute Schmidt number at most $k$. |
+| `-1` | The solver could not determine membership reliably. |
+
+The function [garding_dual.m](matlab/garding_dual.m) accepts any real
+vector and implements the semidefinite representations of
+[Saunderson and Parrilo](https://arxiv.org/abs/1208.1443).
+Run `help garding_dual` for the margin and tolerance conventions.
+Run [`test_garding_dual`](matlab/test_garding_dual.m) to check both
+semidefinite recursions against examples with known solutions.
