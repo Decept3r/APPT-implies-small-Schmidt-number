@@ -1,8 +1,7 @@
 # Absolutely PPT states have Schmidt number at most two
 
 Lean 4 proofs and MATLAB code accompanying the paper by Nathan Regular,
-Andrew Dutka, and Nathaniel Johnston. The numbering below follows the
-December 24, 2026 manuscript.
+Andrew Dutka, and Nathaniel Johnston.
 
 **Theorem 3.** Every absolutely PPT state has absolute Schmidt number at most two.
 
@@ -19,12 +18,17 @@ $$
 U\rho U^\ast = \sum_{i=1}^r x_i x_i^\ast, \qquad x_i = a_i \otimes b_i + c_i \otimes d_i.
 $$
 
-The vectors $x_i$ need not have norm one. When $\operatorname{Tr}(\rho)=1$,
+The vectors $x_i$ need not have norm one. When $\mathrm{Tr}(\rho)=1$,
 normalizing the nonzero vectors gives a convex combination of pure states
 of Schmidt rank at most two, with weights $\lVert x_i\rVert^2$. Lean also proves
 [this equivalence](SN2/NormalizedEnsemble.lean).
 
 ## Where to find the proofs
+
+Section 3 proves Theorem 3 using Lemmas 13–15 in Appendix A.
+Appendix B describes the formal verification. The Lean sources
+follow a slightly earlier draft, so some declaration names retain
+the earlier numbering and some intermediate proofs differ.
 
 | Result | Lean source |
 | --- | --- |
@@ -32,13 +36,15 @@ of Schmidt rank at most two, with weights $\lVert x_i\rVert^2$. Lean also proves
 | Theorem 6. Eigenvalues of $k$-block-positive matrices | [Gårding cone bound](SN2/GeneralSix.lean) and [optimality](SN2/SharpEquivalences.lean) |
 | Corollary 11. A sufficient condition for absolute Schmidt number | [Dual cone criterion](SN2/GeneralSixConsequences.lean) |
 | Theorem 12. Optimal purity bound | [Sufficiency](SN2/GeneralSixConsequences.lean) and [optimality](SN2/SharpPerturbation.lean) |
-| Theorem 13. Trace norm bound | [Trace norm inequality](SN2/WeightedTrace.lean) |
+| Lemma 13. Trace norm bound after omitting the largest eigenvalue | [Trace](SN2/Trace.lean) and [Sign](SN2/Sign.lean) (`SN2.trace_tail`) |
+| Lemma 14. Decomposition $W=U+L$ and bounds on $\beta$, $f$, and $t$ | [Cap](SN2/Cap.lean) and [Pairing](SN2/Pairing.lean) |
+| Lemma 15. Nonnegativity of $\mathrm{Tr}(W\rho)$ for absolutely PPT matrices $\rho$ | [Partial transpose tests](SN2/PTTests.lean), [interval estimates](SN2/Intervals.lean), and [spectral bounds](SN2/Spectral.lean) |
 
 The proof of Theorem 3 in `SN2.main` uses Theorem 6 with $k=2$.
 A second proof, `SN2.main_finite_order`, obtains the required inequalities
 through degree five by [a finite averaging argument](SN2/OrderFive.lean).
-Both proofs use the same final estimates. See [STATUS.md](STATUS.md) for
-a detailed guide to the proofs and the other results in the paper.
+Both proofs use the estimates in Appendix A. See [STATUS.md](STATUS.md)
+for a detailed guide to the proofs and the other results in the paper.
 
 ## Verifying the Lean proofs
 
